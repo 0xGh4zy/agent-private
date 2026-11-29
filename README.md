@@ -32,8 +32,6 @@
 
 ## 🎯 What is AgntX-Hunter?
 
-> **Branch `agntx-custom` - AgntX local customization (unreviewed fork build).** The files at the root of this branch are the customized build `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.7` (`AGNTX_AGENT_RUNTIME.zip`, SHA-256 `f26a076248f725cb610c5adceff0e68b254a458d28e8ade0965b5a27bde7c579`; see `INSTALL_AGNTX.md` and `LOCAL_TOKENLESS_REVIEW.md`). Its Unified localhost dashboard can **Approve/Reject without a reviewer token**; an explicit human confirmation and a reason are still required, and a generic local-dashboard actor is recorded. Any local process that can reach that dashboard can submit review requests, so use it only in single-user localhost mode. The BP5 runtime described below (`BP5_AGENT_RUNTIME.zip`) keeps the protected reviewer workflow. The text below describes BP5 unless stated otherwise.
-
 **AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **155 technique playbooks**.
 
 This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a protected human review is always the final gate**.
@@ -41,7 +39,7 @@ This is not a "prompt and pray" scanner. Every state change flows through one au
 | | |
 |---|---|
 | **Package ID** | `opencode-offsec-merged` |
-| **Release** | `4.6.4-merged.6-runtime-patch4-lean` |
+| **Release** | `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.7` |
 | **Flavor** | Runtime-only (no keys, no data, no tests, no session history) |
 | **Main role** | `offsec-v4-operator` |
 | **Registry** | [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json) |
@@ -118,7 +116,7 @@ flowchart TB
 | **Specialists** | Only the nine family specialists may create `specialist_validated` findings. Recon, Main, the code auditor and cross-domain roles route candidates through `hunter-lead`. |
 | **Gateway** | The pinned HTTP gateway checks the actual method before DNS/TLS/connection work. GET/HEAD by default; mutating verbs require explicit per-engagement opt-in **and** staged execution. |
 | **Storage** | `pentest/framework-v4.db` plus content-addressed evidence is the system of record. The CLI is the only writer. |
-| **Review** | The tokenless loopback dashboard is for *viewing*. Approval happens only in the protected reviewer workflow (BP5; the AgntX local build also allows tokenless Approve/Reject in the Unified localhost dashboard, see `LOCAL_TOKENLESS_REVIEW.md`). Reporting runs strictly after approval. |
+| **Review** | The Unified localhost dashboard can Approve/Reject without a reviewer token, but only with explicit human confirmation and a reason. Use it in single-user localhost mode only; see `LOCAL_TOKENLESS_REVIEW.md`. Reporting runs strictly after approval. |
 
 ### Execution budgets (defaults)
 
@@ -196,9 +194,9 @@ flowchart LR
 
 ```text
 AgntX-Hunter/
-├── BP5_AGENT_RUNTIME.zip            # Lean installable runtime (SHA-256 pinned below)
+├── AGNTX_AGENT_RUNTIME.zip            # Lean installable runtime (SHA-256 pinned below)
 ├── INSTALL.py                       # Preservation-first installer: plan → apply → receipt
-├── INSTALL_PROMPT.md                # AI-assisted installation contract
+├── INSTALL_AGNTX.md                # AI-assisted installation contract
 ├── SETUP_V4.py                      # Setup helper (preserves native settings)
 ├── START.py                         # Launcher + read-only --check diagnostics
 ├── START_DASHBOARD.ps1              # Unified review dashboard (loopback, Windows)
@@ -236,15 +234,15 @@ AgntX-Hunter/
 
 ## 🚀 Installation
 
-**Expected archive SHA-256** (`BP5_AGENT_RUNTIME.zip`):
+**Expected archive SHA-256** (`AGNTX_AGENT_RUNTIME.zip`):
 
 ```text
-8e24716013c190af0e11bb9577c6e59dff5e346fb2bd82fe6879414dbbecd53c
+f26a076248f725cb610c5adceff0e68b254a458d28e8ade0965b5a27bde7c579
 ```
 
 ### Path A — AI-assisted (recommended)
 
-Hand [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) plus the ZIP to any local coding assistant with filesystem/command access. It will discover your real paths, verify the checksum, plan, install into an idle target, verify, and report honest `PASS / FAIL / BLOCKED / NOT TESTED` results — without touching credentials or starting any assessment.
+Hand [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) plus the ZIP to any local coding assistant with filesystem/command access. It will discover your real paths, verify the checksum, plan, install into an idle target, verify, and report honest `PASS / FAIL / BLOCKED / NOT TESTED` results — without touching credentials or starting any assessment.
 
 ### Path B — Manual, portable installer
 
@@ -256,12 +254,12 @@ cd AgntX-Hunter
 
 ```powershell
 # 1) Verify the archive hash (Windows)
-Get-FileHash .\BP5_AGENT_RUNTIME.zip -Algorithm SHA256
+Get-FileHash .\AGNTX_AGENT_RUNTIME.zip -Algorithm SHA256
 ```
 
 ```bash
 # 1) Verify the archive hash (Linux / macOS)
-sha256sum BP5_AGENT_RUNTIME.zip        # macOS: shasum -a 256
+sha256sum AGNTX_AGENT_RUNTIME.zip        # macOS: shasum -a 256
 ```
 
 ```bash
@@ -270,10 +268,10 @@ sha256sum BP5_AGENT_RUNTIME.zip        # macOS: shasum -a 256
 python -B VERIFY_PUBLIC_RELEASE.py --mode strict
 
 # 3) Inspect a non-writing installation plan
-python -B INSTALL.py --archive "<path>/BP5_AGENT_RUNTIME.zip" --target "<install-root>"
+python -B INSTALL.py --archive "<path>/AGNTX_AGENT_RUNTIME.zip" --target "<install-root>"
 
 # 4) Apply to the selected IDLE target (backup + rehearsed additive migration)
-python -B INSTALL.py --archive "<path>/BP5_AGENT_RUNTIME.zip" --target "<install-root>" --apply --migrate
+python -B INSTALL.py --archive "<path>/AGNTX_AGENT_RUNTIME.zip" --target "<install-root>" --apply --migrate
 
 # 5) From the ACTUAL installed root, verify end-to-end
 python -B VERIFY_PUBLIC_RELEASE.py --mode installed
@@ -319,7 +317,7 @@ python -B -m pentest.framework.cli start --engagement <E> --live   # explicitly 
 .\START_DASHBOARD.ps1     # Unified dashboard on loopback — viewing only
 ```
 
-Final review uses the protected reviewer workflow; in BP5 the tokenless UI and CLI `review` cannot approve findings (the AgntX local build's Unified dashboard is the documented exception, see `LOCAL_TOKENLESS_REVIEW.md`). An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
+Final review is a human decision; see `LOCAL_TOKENLESS_REVIEW.md` for exactly what each review path can do. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
 
 ---
 
@@ -369,7 +367,7 @@ A single dependency-free V2 plugin (`offsec-context.js`) ships with the runtime:
 | [`README_PUBLIC_RELEASE.md`](README_PUBLIC_RELEASE.md) | Full operating guide: install, CLI, dashboard, gateway contract |
 | [`AGENTS.md`](AGENTS.md) | Current operating contract: authority, runtime, evidence |
 | [`FRAMEWORK_RULES.md`](FRAMEWORK_RULES.md) | Native instruction rules added at install |
-| [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) | AI-assisted installation contract |
+| [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) | AI-assisted installation contract |
 | [`SECURITY_NOTES.md`](SECURITY_NOTES.md) | Deployment boundary, helper concerns, known limits |
 | [`THIRD_PARTY_NOTICE.md`](THIRD_PARTY_NOTICE.md) | Imported source/provenance notices |
 | [`RELEASE.json`](RELEASE.json) | Release metadata, expected counts, OpenCode baseline |
