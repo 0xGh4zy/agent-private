@@ -1,32 +1,7 @@
-# AgntX — OpenCode OffSec Agent Framework
+# BP5 — OpenCode OffSec Agent Framework
 
-Release: `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.6`  
-Base: `4.6.4-merged.6-runtime-patch4-lean`
-
-This is a local customization with a different archive checksum. See
-`LOCAL_TOKENLESS_REVIEW.md` for the token-free human review flow.
-
-The dashboard now includes sidebar navigation, four focused summary cards,
-severity distribution, compact finding rows and a responsive evidence review
-dialog. Statistics reflect recorded data; no activity or trend is simulated.
-
-The dashboard is branded **AgntX**, including its logo, browser title and favicon.
-Navigation icons are bundled SVG images with fixed dimensions for clear rendering
-at desktop and mobile sizes; no icon font or external asset service is required.
-Its charcoal background, crimson accents, burgundy gradient and white headings
-match the AgntX repository identity across navigation, the logo and review panels.
-
-Saving **Approve** now queues a local reporting job and opens **Reports**. A local
-worker builds a Markdown draft from the approved finding, evidence, verification
-result and human review. Reports show their progress, a preview and a download.
-For a finding approved before this update, use **Generate report** in Reports.
-Failures stay visible and do not undo a saved approval. Rejected findings do not
-create report jobs. Submission to a program remains a separate human action.
-
-This automatic step uses the framework's deterministic report builder and makes
-no model/provider call. The native reporting agent can separately propose prose
-improvements when explicitly invoked. Generating a report does not add evidence
-or change the independent verification result.
+Release: `4.6.4-merged.6-runtime-patch4-lean`  
+Base: `4.6.4-merged.6-runtime-patch3`
 
 This is the operating guide for the lean installable V4 runtime: 17 active
 agents, 25 native skills, 155 technique playbooks, the central CLI, local review
@@ -120,18 +95,9 @@ Dispatch/resume commands without `--execute` are read-only previews. Executing
 resume requires reconciled leases/worker ownership and separate authorization.
 
 On Windows, `START_DASHBOARD.ps1` launches the Unified dashboard on loopback.
-V4 rows offer **Review / Approve** without a token. Review the recorded evidence,
-enter a reason, select Approve or Reject, check the confirmation box and confirm
-the decision. No personal reviewer name is requested; the audit records a generic
-local-Dashboard actor. The existing framework review validator and audit trail
-still apply. This single-user mode does not authenticate local processes; keep
-it bound to localhost. CLI `review` cannot approve findings. The alternative
-framework dashboard retains its separate authenticated workflow.
-
-The review dialog includes redacted evidence previews. If the finding, evidence
-or independent verification changes while the dialog is open, saving returns a
-conflict and requires reloading the evidence and confirming again. A locked or
-unavailable database returns an error without partially recording the decision.
+The tokenless UI is for viewing. Final review requires the protected reviewer
+workflow; do not expose it to an untrusted network. CLI `review` cannot approve
+findings. Protect reviewer capabilities and the underlying files independently.
 
 ## Architecture, evidence and references
 

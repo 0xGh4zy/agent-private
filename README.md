@@ -6,7 +6,7 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+155+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
-[![Release](https://img.shields.io/badge/AgntX_Runtime-local--review.7-B22222?style=for-the-badge)](RELEASE.json)
+[![Release](https://img.shields.io/badge/BP5_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-requirements)
 [![OpenCode](https://img.shields.io/badge/OpenCode-V2_%7C_2.3.2-000000?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://opencode.ai)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](#-quick-start)
@@ -34,12 +34,12 @@
 
 **AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **155 technique playbooks**.
 
-Assessment agents record state changes through the audited framework CLI and use the scope-fenced gateway for managed observations. Unrelated shell or MCP network calls are outside that gateway's sandbox. **Final approval is an explicit human decision**, and the dashboard keeps recorded independent proof separate from a human decision.
+This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a protected human review is always the final gate**.
 
 | | |
 |---|---|
 | **Package ID** | `opencode-offsec-merged` |
-| **Release** | `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.7` |
+| **Release** | `4.6.4-merged.6-runtime-patch4-lean` |
 | **Flavor** | Runtime-only (no keys, no data, no tests, no session history) |
 | **Main role** | `offsec-v4-operator` |
 | **Registry** | [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json) |
@@ -52,11 +52,9 @@ Assessment agents record state changes through the audited framework CLI and use
 - 🧪 **Cross-domain units** — CTF solver, enterprise (network / AD / cloud / container) and malware-analysis agents.
 - 🔬 **Two-tier independent validation** — owner-controlled disposable canaries (`poc_verified`) or exact fenced replay with a control baseline (`replay_stable`). Neither auto-approves anything.
 - 🛡️ **Fail-closed scope enforcement** — host, port, scheme, DNS, TLS and *exact-endpoint* rules intersect; prompts can never widen them.
-- 🗄️ **Audited agent write path** — assessment-agent state changes go through `python -m pentest.framework.cli` with scope, lease-fencing and audit checks. Human review and local reporting use the framework's review/reporting gateway; agents do not write SQLite directly.
+- 🗄️ **Single write path** — all state changes go through `python -m pentest.framework.cli` with scope, lease-fencing and audit checks. No direct SQLite writes by agents.
 - 📦 **Preservation-first installer** — verified staging, external backups, coherent SQLite snapshots, rehearsed migrations and an `INSTALL_RECEIPT.json`.
 - 🧩 **Dependency-free context plugin** — token-saving compaction notes with opt-in, byte-exact large-output capture.
-- 🖥️ **AgntX dashboard** — charcoal/crimson desktop and mobile layouts, local SVG navigation, evidence previews, reversible Trash/Restore, and explicit human review without a reviewer-token or personal-name input.
-- 📝 **Reports after approval** — a durable local worker prepares a redacted Markdown draft, with status, preview, download and explicit retry. This automatic step makes no model/provider call; the optional reporting agent is separate.
 
 ---
 
@@ -79,17 +77,16 @@ flowchart TB
         XDOM["cross-domain<br/>ctf-solver · enterprise · malware-analyst"]
     end
     subgraph L3["🗄️ System of Record"]
-        CLI["pentest.framework.cli<br/>agent write gateway: scope · leases · fences · audit"]
+        CLI["pentest.framework.cli<br/>single write path: scope · leases · fences · audit"]
         GATE{"scope.json gate<br/>authorized / authorized_limited"}
         GW["Fenced HTTP gateway<br/>GET/HEAD default · ≤1 req/s per host"]
         DB[("framework-v4.db<br/>+ content-addressed evidence")]
     end
     subgraph L4["🔬 Verification & Review"]
         POC["offsec-v4-poc-agent<br/>owner-canary / exact replay"]
-        HUMAN["Explicit human review<br/>reason + confirmation · generic local actor"]
-        REPORT["Durable local report worker<br/>stored facts → Markdown · no model call"]
-        REP["Optional offsec-v4-reporting-agent<br/>separately invoked prose refinement"]
-        DASH["Unified dashboard<br/>loopback · review · Trash/Restore · Reports"]
+        HUMAN["🔒 Protected human review"]
+        REP["offsec-v4-reporting-agent<br/>post-approval write-ups only"]
+        DASH["Unified dashboard<br/>loopback · read-only"]
     end
     OC --> MAIN
     MAIN --> LEAD
@@ -106,10 +103,7 @@ flowchart TB
     CLI --> DB
     FAM --> POC
     POC --> HUMAN
-    DASH --> HUMAN
-    HUMAN --> REPORT
-    REPORT --> DASH
-    REPORT -.-> REP
+    HUMAN --> REP
     DB --> DASH
 ```
 
@@ -121,9 +115,8 @@ flowchart TB
 | **Coordination** | One scheduler owns the single dispatch pump. It claims a task *before* launching a worker and injects an ephemeral fence — workers must submit evidence while their task is running. |
 | **Specialists** | Only the nine family specialists may create `specialist_validated` findings. Recon, Main, the code auditor and cross-domain roles route candidates through `hunter-lead`. |
 | **Gateway** | The pinned HTTP gateway checks the actual method before DNS/TLS/connection work. GET/HEAD by default; mutating verbs require explicit per-engagement opt-in **and** staged execution. |
-| **Storage** | `pentest/framework-v4.db` plus content-addressed evidence is the system of record. Assessment-agent writes use the CLI; explicit dashboard decisions and local reports use the framework's audited review/reporting gateway. |
-| **Review** | Unified supports tokenless human Approve/Reject with a reason, confirmation and stale-context protection. No personal name is requested. Legacy records stay read-only; the separate framework dashboard retains its authenticated review workflow. |
-| **Reporting** | Approval durably queues one local report job. Reports exposes progress, errors, preview and Markdown download. Optional LLM prose refinement requires a separate invocation. |
+| **Storage** | `pentest/framework-v4.db` plus content-addressed evidence is the system of record. The CLI is the only writer. |
+| **Review** | The tokenless loopback dashboard is for *viewing*. Approval happens only in the protected reviewer workflow. Reporting runs strictly after approval. |
 
 ### Execution budgets (defaults)
 
@@ -180,7 +173,7 @@ flowchart LR
     B -->|"exact GET replay + control baseline"| D["replay_stable"]
     B -->|"recorded signature gone"| E["not_reproduced"]
     B -->|"no applicable verifier"| F["unsupported / inconclusive"]
-    C --> G["manual_review<br/>explicit human decision"]
+    C --> G["🔒 manual_review<br/>protected human decision"]
     D --> G
     G --> H["approved / rejected"]
 ```
@@ -193,7 +186,7 @@ flowchart LR
 | `unsupported` / `inconclusive` | No validator applies / no objective result possible | Honestly labeled, never dressed up |
 
 > [!NOTE]
-> No validation outcome auto-approves a finding. Missing, pending or running independent work does not qualify for final approval. A concluded unsupported/inconclusive result may remain unverified even after human approval; generating its draft does not create independent proof. **An explicit human decision is mandatory.**
+> No validation outcome auto-approves a finding. Missing, pending or running independent work never qualifies for final approval — **protected human review is mandatory**.
 
 ---
 
@@ -201,11 +194,9 @@ flowchart LR
 
 ```text
 AgntX-Hunter/
-├── AGNTX_AGENT_RUNTIME.zip          # Final .7 runtime (SHA-256 pinned below)
-├── AGNTX_AGENT_RUNTIME.sha256       # Checksum for the companion ZIP
+├── BP5_AGENT_RUNTIME.zip            # Lean installable runtime (SHA-256 pinned below)
 ├── INSTALL.py                       # Preservation-first installer: plan → apply → receipt
-├── INSTALL_AGNTX.md                 # Portable, ready-to-paste installation prompt
-├── INSTALL_PROMPT.md                # Compatibility copy of the same prompt
+├── INSTALL_PROMPT.md                # AI-assisted installation contract
 ├── SETUP_V4.py                      # Setup helper (preserves native settings)
 ├── START.py                         # Launcher + read-only --check diagnostics
 ├── START_DASHBOARD.ps1              # Unified review dashboard (loopback, Windows)
@@ -220,13 +211,12 @@ AgntX-Hunter/
 ├── THIRD_PARTY_NOTICE.md            # Imported references & provenance
 ├── opencode.jsonc                   # Native config: main role + contracts
 ├── token-saver.json                 # Context-plugin settings
-├── .opencode/                       # Native agents, skills and context plugin
 ├── pentest/
 │   └── agents/v4-index.json         # Canonical 17-agent registry
 └── legacy/skills-original/          # Read-only historical research references
 ```
 
-The checkout and companion ZIP contain the native `.opencode` tree and framework source. Installation selects the project or global-flat layout and preserves existing user data. A repository checkout also contains README, license and distribution files: run strict release verification on a fresh ZIP extraction, not on the checkout itself.
+*The installed root additionally receives the `pentest/framework` CLI package, skills, the context plugin and the runtime database location.*
 
 ---
 
@@ -244,30 +234,15 @@ The checkout and companion ZIP contain the native `.opencode` tree and framework
 
 ## 🚀 Installation
 
-**Expected archive SHA-256** (`AGNTX_AGENT_RUNTIME.zip`):
+**Expected archive SHA-256** (`BP5_AGENT_RUNTIME.zip`):
 
 ```text
-f26a076248f725cb610c5adceff0e68b254a458d28e8ade0965b5a27bde7c579
+8e24716013c190af0e11bb9577c6e59dff5e346fb2bd82fe6879414dbbecd53c
 ```
 
-### Path A — Install with a prompt (recommended)
+### Path A — AI-assisted (recommended)
 
-1. Download [`AGNTX_AGENT_RUNTIME.zip`](AGNTX_AGENT_RUNTIME.zip) and [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) from the same repository revision. On a GitHub file page, use **Download raw file**; do not save the HTML preview as the ZIP.
-2. Open a local coding assistant that can read files and run commands on the installation computer. Give it the ZIP and paste the **complete contents** of `INSTALL_AGNTX.md`.
-3. The prompt authorizes discovery, archive verification, a non-writing plan, backups, and installation into an identified **idle** destination. It discovers actual paths and preserves providers, credentials, scope, evidence, databases and custom agents.
-4. Read its installation receipt and final `PASS / FAIL / BLOCKED / NOT TESTED` results. Active or ownership-ambiguous workers block an upgrade; do not bypass that refusal. Installation does not start an assessment or a paid model test.
-
-You can introduce the attached prompt with:
-
-```text
-Install the AgntX framework using the attached AGNTX_AGENT_RUNTIME.zip.
-Follow the attached INSTALL_AGNTX.md in full, including its pinned SHA-256,
-preservation checks, idle-destination requirements and post-install verification.
-Discover this computer's actual paths. Report the installation receipt and
-results. Do not start an assessment, scan or paid model test during installation.
-```
-
-[`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) is a compatibility copy of the same complete installation prompt. The prompt is portable and contains no fixed username or personal machine path.
+Hand [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) plus the ZIP to any local coding assistant with filesystem/command access. It will discover your real paths, verify the checksum, plan, install into an idle target, verify, and report honest `PASS / FAIL / BLOCKED / NOT TESTED` results — without touching credentials or starting any assessment.
 
 ### Path B — Manual, portable installer
 
@@ -279,40 +254,12 @@ cd AgntX-Hunter
 
 ```powershell
 # 1) Verify the archive hash (Windows)
-$expected = 'f26a076248f725cb610c5adceff0e68b254a458d28e8ade0965b5a27bde7c579'
-$archive = (Resolve-Path .\AGNTX_AGENT_RUNTIME.zip).Path
-if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
-    throw 'Archive checksum mismatch. Stop before extracting or executing it.'
-}
-
-# 2) Extract into a fresh disposable staging folder outside the install target
-$stage = Join-Path ([System.IO.Path]::GetTempPath()) ('agntx-stage-' + [guid]::NewGuid().ToString('N'))
-Expand-Archive -LiteralPath $archive -DestinationPath $stage
-Push-Location $stage
-py -3 -B .\VERIFY_PUBLIC_RELEASE.py --mode strict
-if ($LASTEXITCODE -ne 0) { throw 'Strict verification failed. Stop here.' }
-
-# 3) Set an ACTUAL idle destination, then inspect the non-writing plan
-$target = '<actual-idle-install-root>'
-py -3 -B .\INSTALL.py --archive $archive --target $target
-if ($LASTEXITCODE -ne 0) { throw 'Installation plan failed or is blocked. Stop here.' }
-
-# 4) Only after a successful plan, apply the preservation-first installation
-py -3 -B .\INSTALL.py --archive $archive --target $target --apply --migrate
-if ($LASTEXITCODE -ne 0) { throw 'Installation failed. Inspect its receipt and rollback status.' }
-Pop-Location
-
-# 5) Verify from the actual installed root
-Set-Location -LiteralPath $target
-py -3 -B .\VERIFY_PUBLIC_RELEASE.py --mode installed
-py -3 -B -m pentest.framework.cli doctor
-opencode debug agents
-py -3 -B .\START.py --check
+Get-FileHash .\BP5_AGENT_RUNTIME.zip -Algorithm SHA256
 ```
 
 ```bash
 # 1) Verify the archive hash (Linux / macOS)
-sha256sum AGNTX_AGENT_RUNTIME.zip        # macOS: shasum -a 256 AGNTX_AGENT_RUNTIME.zip
+sha256sum BP5_AGENT_RUNTIME.zip        # macOS: shasum -a 256
 ```
 
 ```bash
@@ -321,10 +268,10 @@ sha256sum AGNTX_AGENT_RUNTIME.zip        # macOS: shasum -a 256 AGNTX_AGENT_RUNT
 python -B VERIFY_PUBLIC_RELEASE.py --mode strict
 
 # 3) Inspect a non-writing installation plan
-python -B INSTALL.py --archive "<path>/AGNTX_AGENT_RUNTIME.zip" --target "<install-root>"
+python -B INSTALL.py --archive "<path>/BP5_AGENT_RUNTIME.zip" --target "<install-root>"
 
 # 4) Apply to the selected IDLE target (backup + rehearsed additive migration)
-python -B INSTALL.py --archive "<path>/AGNTX_AGENT_RUNTIME.zip" --target "<install-root>" --apply --migrate
+python -B INSTALL.py --archive "<path>/BP5_AGENT_RUNTIME.zip" --target "<install-root>" --apply --migrate
 
 # 5) From the ACTUAL installed root, verify end-to-end
 python -B VERIFY_PUBLIC_RELEASE.py --mode installed
@@ -367,14 +314,10 @@ python -B -m pentest.framework.cli start --engagement <E> --live   # explicitly 
 **Dashboard (Windows):**
 
 ```powershell
-.\START_DASHBOARD.ps1     # Unified localhost review, Trash/Restore and Reports
+.\START_DASHBOARD.ps1     # Unified dashboard on loopback — viewing only
 ```
 
-Unified offers **Review / Approve** without a reviewer-token or personal-name input. Inspect evidence, enter a reason, select the decision, check the confirmation box and confirm. Changed evidence requires reloading and reconfirming. The audit records `Local Dashboard user`; another local process that can reach the port is not authenticated by these browser controls. Keep the dashboard on loopback.
-
-Approval opens **Reports** and queues a local Markdown draft. Use **Generate report** for older approvals, **Retry report** for terminal generation errors, and **View report / Download .md** for ready drafts. Errors do not undo approval; uncertain running jobs are not automatically restarted. The optional AI reporting agent is separate, and external report submission remains manual. Trash/Restore remains reversible.
-
-The separate framework dashboard retains its authenticated reviewer workflow; CLI `review` cannot approve findings. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
+Final review uses the protected reviewer workflow; the tokenless UI and CLI `review` cannot approve findings. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
 
 ---
 
@@ -424,9 +367,7 @@ A single dependency-free V2 plugin (`offsec-context.js`) ships with the runtime:
 | [`README_PUBLIC_RELEASE.md`](README_PUBLIC_RELEASE.md) | Full operating guide: install, CLI, dashboard, gateway contract |
 | [`AGENTS.md`](AGENTS.md) | Current operating contract: authority, runtime, evidence |
 | [`FRAMEWORK_RULES.md`](FRAMEWORK_RULES.md) | Native instruction rules added at install |
-| [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) | Complete portable AI-assisted installation prompt |
-| [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) | Compatibility copy of the same prompt |
-| [`LOCAL_TOKENLESS_REVIEW.md`](LOCAL_TOKENLESS_REVIEW.md) | Local dashboard customization and review/report behavior |
+| [`INSTALL_PROMPT.md`](INSTALL_PROMPT.md) | AI-assisted installation contract |
 | [`SECURITY_NOTES.md`](SECURITY_NOTES.md) | Deployment boundary, helper concerns, known limits |
 | [`THIRD_PARTY_NOTICE.md`](THIRD_PARTY_NOTICE.md) | Imported source/provenance notices |
 | [`RELEASE.json`](RELEASE.json) | Release metadata, expected counts, OpenCode baseline |
