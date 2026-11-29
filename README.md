@@ -32,6 +32,8 @@
 
 ## 🎯 What is AgntX-Hunter?
 
+> **Branch `agntx-custom` - AgntX local customization (unreviewed fork build).** The files at the root of this branch are the customized build `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.7` (`AGNTX_AGENT_RUNTIME.zip`, SHA-256 `f26a076248f725cb610c5adceff0e68b254a458d28e8ade0965b5a27bde7c579`; see `INSTALL_AGNTX.md` and `LOCAL_TOKENLESS_REVIEW.md`). Its Unified localhost dashboard can **Approve/Reject without a reviewer token**; an explicit human confirmation and a reason are still required, and a generic local-dashboard actor is recorded. Any local process that can reach that dashboard can submit review requests, so use it only in single-user localhost mode. The BP5 runtime described below (`BP5_AGENT_RUNTIME.zip`) keeps the protected reviewer workflow. The text below describes BP5 unless stated otherwise.
+
 **AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **155 technique playbooks**.
 
 This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a protected human review is always the final gate**.
@@ -116,7 +118,7 @@ flowchart TB
 | **Specialists** | Only the nine family specialists may create `specialist_validated` findings. Recon, Main, the code auditor and cross-domain roles route candidates through `hunter-lead`. |
 | **Gateway** | The pinned HTTP gateway checks the actual method before DNS/TLS/connection work. GET/HEAD by default; mutating verbs require explicit per-engagement opt-in **and** staged execution. |
 | **Storage** | `pentest/framework-v4.db` plus content-addressed evidence is the system of record. The CLI is the only writer. |
-| **Review** | The tokenless loopback dashboard is for *viewing*. Approval happens only in the protected reviewer workflow. Reporting runs strictly after approval. |
+| **Review** | The tokenless loopback dashboard is for *viewing*. Approval happens only in the protected reviewer workflow (BP5; the AgntX local build also allows tokenless Approve/Reject in the Unified localhost dashboard, see `LOCAL_TOKENLESS_REVIEW.md`). Reporting runs strictly after approval. |
 
 ### Execution budgets (defaults)
 
@@ -317,7 +319,7 @@ python -B -m pentest.framework.cli start --engagement <E> --live   # explicitly 
 .\START_DASHBOARD.ps1     # Unified dashboard on loopback — viewing only
 ```
 
-Final review uses the protected reviewer workflow; the tokenless UI and CLI `review` cannot approve findings. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
+Final review uses the protected reviewer workflow; in BP5 the tokenless UI and CLI `review` cannot approve findings (the AgntX local build's Unified dashboard is the documented exception, see `LOCAL_TOKENLESS_REVIEW.md`). An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
 
 ---
 
