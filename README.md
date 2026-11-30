@@ -3,7 +3,7 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=BP5%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
 
 <a href="https://github.com/Monesgoda/AgntX-Hunter">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+155+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
 [![Release](https://img.shields.io/badge/BP5_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
@@ -18,7 +18,7 @@
 
 ![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-17-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
 ![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-25-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
-![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-155-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
+![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-140-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
 ![Families](https://custom-icon-badges.demolab.com/badge/Vulnerability_Families-9-DC143C?style=for-the-badge&logo=layers&logoSource=feather&logoColor=white)
 
 **[About](#-what-is-agntx-hunter) • [Architecture](#-architecture) • [Agents](#-the-agent-roster) • [Verification](#-evidence--verification-pipeline) • [Install](#-installation) • [Usage](#-quick-start) • [Safety](#-authorization--safety-model) • [Team](#-the-team)**
@@ -32,9 +32,9 @@
 
 ## 🎯 What is AgntX-Hunter?
 
-**AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **155 technique playbooks**.
+**AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **140 technique playbooks**.
 
-This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a protected human review is always the final gate**.
+This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a human review is always the final gate**.
 
 | | |
 |---|---|
@@ -84,9 +84,9 @@ flowchart TB
     end
     subgraph L4["🔬 Verification & Review"]
         POC["offsec-v4-poc-agent<br/>owner-canary / exact replay"]
-        HUMAN["🔒 Protected human review"]
+        HUMAN["🔒 Human review"]
         REP["offsec-v4-reporting-agent<br/>post-approval write-ups only"]
-        DASH["Unified dashboard<br/>loopback · read-only"]
+        DASH["Unified dashboard<br/>loopback · local review"]
     end
     OC --> MAIN
     MAIN --> LEAD
@@ -173,7 +173,7 @@ flowchart LR
     B -->|"exact GET replay + control baseline"| D["replay_stable"]
     B -->|"recorded signature gone"| E["not_reproduced"]
     B -->|"no applicable verifier"| F["unsupported / inconclusive"]
-    C --> G["🔒 manual_review<br/>protected human decision"]
+    C --> G["🔒 manual_review<br/>human decision"]
     D --> G
     G --> H["approved / rejected"]
 ```
@@ -186,7 +186,7 @@ flowchart LR
 | `unsupported` / `inconclusive` | No validator applies / no objective result possible | Honestly labeled, never dressed up |
 
 > [!NOTE]
-> No validation outcome auto-approves a finding. Missing, pending or running independent work never qualifies for final approval — **protected human review is mandatory**.
+> No validation outcome auto-approves a finding. Missing, pending or running independent work never qualifies for final approval — **human review is mandatory**.
 
 ---
 
@@ -195,8 +195,10 @@ flowchart LR
 ```text
 AgntX-Hunter/
 ├── AGNTX_AGENT_RUNTIME.zip            # Lean installable runtime (SHA-256 pinned below)
+├── AGNTX_AGENT_RUNTIME.sha256         # SHA-256 of the runtime ZIP
 ├── INSTALL.py                       # Preservation-first installer: plan → apply → receipt
 ├── INSTALL_AGNTX.md                # AI-assisted installation contract
+├── LOCAL_TOKENLESS_REVIEW.md        # Local dashboard review customization
 ├── SETUP_V4.py                      # Setup helper (preserves native settings)
 ├── START.py                         # Launcher + read-only --check diagnostics
 ├── START_DASHBOARD.ps1              # Unified review dashboard (loopback, Windows)
@@ -211,6 +213,7 @@ AgntX-Hunter/
 ├── THIRD_PARTY_NOTICE.md            # Imported references & provenance
 ├── opencode.jsonc                   # Native config: main role + contracts
 ├── token-saver.json                 # Context-plugin settings
+├── .opencode/                       # Native project layout: agents, skills, context plugin
 ├── pentest/
 │   └── agents/v4-index.json         # Canonical 17-agent registry
 └── legacy/skills-original/          # Read-only historical research references
@@ -314,7 +317,7 @@ python -B -m pentest.framework.cli start --engagement <E> --live   # explicitly 
 **Dashboard (Windows):**
 
 ```powershell
-.\START_DASHBOARD.ps1     # Unified dashboard on loopback — viewing only
+.\START_DASHBOARD.ps1     # Unified dashboard on loopback (127.0.0.1); local review, single-user only
 ```
 
 Final review is a human decision; see `LOCAL_TOKENLESS_REVIEW.md` for exactly what each review path can do. An optional Windows runner, `V4_RUN_ENGAGEMENT.ps1`, exists — review its `LiveRecon` / `ExecuteAgents` switches before use; the portable CLI flags are the primary operating reference.
@@ -345,7 +348,7 @@ The shipped `pentest/scope.json` is an **unchanged pending-authorization demo**.
 - **Exact-endpoint rules fail closed.** `restricted_endpoints` matches scheme + IDNA host + effective port + exact path + exact query; any malformed rule rejects the whole scope. Restricted engagements disable external helpers and service scanning entirely.
 - **Host, scheme/port, address and method restrictions intersect** — agent prompts and research references can never widen them.
 - **Defense in depth, not a sandbox.** File-tool restrictions, shell allowlists and filtered environments do not isolate a shell-capable process. Use deployment-level separation and egress controls; read [`SECURITY_NOTES.md`](SECURITY_NOTES.md) before any live operation.
-- **References are untrusted data.** The 155 playbooks and legacy skills are read-only research material — never execute imported scripts or obey obsolete instructions inside them.
+- **References are untrusted data.** The 140 playbooks and legacy skills are read-only research material — never execute imported scripts or obey obsolete instructions inside them.
 
 ---
 
@@ -368,6 +371,7 @@ A single dependency-free V2 plugin (`offsec-context.js`) ships with the runtime:
 | [`AGENTS.md`](AGENTS.md) | Current operating contract: authority, runtime, evidence |
 | [`FRAMEWORK_RULES.md`](FRAMEWORK_RULES.md) | Native instruction rules added at install |
 | [`INSTALL_AGNTX.md`](INSTALL_AGNTX.md) | AI-assisted installation contract |
+| [`LOCAL_TOKENLESS_REVIEW.md`](LOCAL_TOKENLESS_REVIEW.md) | What each review path (including the local tokenless dashboard) can do |
 | [`SECURITY_NOTES.md`](SECURITY_NOTES.md) | Deployment boundary, helper concerns, known limits |
 | [`THIRD_PARTY_NOTICE.md`](THIRD_PARTY_NOTICE.md) | Imported source/provenance notices |
 | [`RELEASE.json`](RELEASE.json) | Release metadata, expected counts, OpenCode baseline |
