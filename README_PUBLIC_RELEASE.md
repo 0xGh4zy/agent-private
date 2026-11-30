@@ -29,7 +29,7 @@ improvements when explicitly invoked. Generating a report does not add evidence
 or change the independent verification result.
 
 This is the operating guide for the lean installable V4 runtime: 17 active
-agents, 25 native skills, 155 technique playbooks, the central CLI, local review
+agents, 25 native skills, 140 technique playbooks, the central CLI, local review
 dashboard, read-only technique library and source-audit reference adapters.
 The central CLI and current role contracts govern execution. Optional
 historical case studies and destination-user data are not bundled.
@@ -174,7 +174,7 @@ verifier, do not invent proof. All scope, lease, DNS, TLS and request limits
 continue to apply. See the exact endpoint contract below for stricter limits.
 
 Retrieve relevant references selectively with the Knowledge CLI. It indexes
-the 155 playbooks, `legacy/skills-original/`, and
+the 140 playbooks, `legacy/skills-original/`, and
 `pentest/references/code-audit/`. An existing user's optional `pentest/knowledge`
 directory is also supported and preserved on upgrade; this public package
 contains no prior case-study collection. Historical role-shaped texts are inert research
