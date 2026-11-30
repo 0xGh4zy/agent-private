@@ -1,12 +1,12 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=BP5%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=AgntX%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
 
 <a href="https://github.com/Monesgoda/AgntX-Hunter">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
-[![Release](https://img.shields.io/badge/BP5_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
+[![Release](https://img.shields.io/badge/AgntX_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-requirements)
 [![OpenCode](https://img.shields.io/badge/OpenCode-V2_%7C_2.3.2-000000?style=for-the-badge&logo=windowsterminal&logoColor=white)](https://opencode.ai)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](#-quick-start)
@@ -32,7 +32,7 @@
 
 ## 🎯 What is AgntX-Hunter?
 
-**AgntX-Hunter** is the public home of **BP5** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **140 technique playbooks**.
+**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **140 technique playbooks**.
 
 This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a human review is always the final gate**.
 
