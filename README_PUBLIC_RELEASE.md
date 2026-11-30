@@ -125,8 +125,9 @@ enter a reason, select Approve or Reject, check the confirmation box and confirm
 the decision. No personal reviewer name is requested; the audit records a generic
 local-Dashboard actor. The existing framework review validator and audit trail
 still apply. This single-user mode does not authenticate local processes; keep
-it bound to localhost. CLI `review` cannot approve findings. The alternative
-framework dashboard retains its separate authenticated workflow.
+it bound to localhost. CLI `review` cannot approve findings. The framework's
+separate token-protected dashboard has been retired; the Unified dashboard is
+the only local review path.
 
 The review dialog includes redacted evidence previews. If the finding, evidence
 or independent verification changes while the dialog is open, saving returns a

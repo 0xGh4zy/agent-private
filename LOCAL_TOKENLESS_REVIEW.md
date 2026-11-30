@@ -72,8 +72,9 @@ eligibility checks continue to reject approval while independent work is missing
 pending or running. A human decision never creates independent proof. The UI
 shows recorded proof separately from finding status. No assessment, scan, model
 prompt or verifier is launched when a review is saved. Legacy records remain
-read-only. The separate framework dashboard still supports its authenticated
-reviewer-token workflow.
+read-only. The framework's separate token-protected dashboard server and its
+`python -m pentest.framework.cli dashboard` command have been retired; the
+Unified dashboard is the only local review path.
 
 The Unified dashboard binds only to `127.0.0.1`. Writes require an exact allowed
 Host, an Origin matching that Host, same-origin fetch metadata when present,

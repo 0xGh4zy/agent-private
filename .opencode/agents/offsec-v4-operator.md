@@ -38,7 +38,7 @@ Read `.opencode/skills/offsec-v4-main-agent/SKILL.md`, `pentest/framework/README
 py -3 -m pentest.framework.cli init-db
 py -3 -m pentest.framework.cli run --engagement YOUR_AUTHORIZED_ENGAGEMENT --artifacts-dir PATH_TO_OFFLINE_RECON_FILES
 py -3 -m pentest.framework.cli tasks --engagement YOUR_AUTHORIZED_ENGAGEMENT
-py -3 -m pentest.framework.cli dashboard
+py -3 -m pentest.unified.server
 ```
 Opt-in live recon `--live` is subject to the actual scope file and installed tools. No vulnerability classes are automatically validated by a URL keyword alone.
 
