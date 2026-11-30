@@ -194,29 +194,35 @@ flowchart LR
 
 ```text
 AgntX-Hunter/
-├── AGNTX_AGENT_RUNTIME.zip            # Lean installable runtime (SHA-256 pinned below)
+├── AGNTX_AGENT_RUNTIME.zip            # Installable runtime (SHA-256 pinned)
 ├── AGNTX_AGENT_RUNTIME.sha256         # SHA-256 of the runtime ZIP
-├── INSTALL.py                       # Preservation-first installer: plan → apply → receipt
-├── INSTALL_AGNTX.md                # AI-assisted installation contract
-├── LOCAL_TOKENLESS_REVIEW.md        # Local dashboard review customization
-├── SETUP_V4.py                      # Setup helper (preserves native settings)
-├── START.py                         # Launcher + read-only --check diagnostics
-├── START_DASHBOARD.ps1              # Unified review dashboard (loopback, Windows)
-├── V4_RUN_ENGAGEMENT.ps1            # Optional Windows engagement runner
-├── VERIFY_PUBLIC_RELEASE.py         # strict / installed integrity verification
-├── PUBLIC_FILE_SHA256_MANIFEST.json # Per-file SHA-256 manifest
-├── RELEASE.json                     # Release metadata & expected role/skill counts
-├── AGENTS.md                        # Operating contract: roles, evidence, gateway
-├── FRAMEWORK_RULES.md               # Native instruction rules
-├── SECURITY_NOTES.md                # Deployment boundary & known limits
-├── README_PUBLIC_RELEASE.md         # Full operating guide
-├── THIRD_PARTY_NOTICE.md            # Imported references & provenance
-├── opencode.jsonc                   # Native config: main role + contracts
-├── token-saver.json                 # Context-plugin settings
-├── .opencode/                       # Native project layout: agents, skills, context plugin
+├── INSTALL.py                         # Preservation-first installer: plan → apply → receipt
+├── INSTALL_AGNTX.md                   # AI-assisted installation contract
+├── LOCAL_TOKENLESS_REVIEW.md          # Local tokenless dashboard review customization
+├── SETUP_V4.py                        # Setup helper (preserves native settings)
+├── START.py                           # Launcher + read-only --check diagnostics
+├── START_DASHBOARD.ps1                # Unified review dashboard (loopback, Windows)
+├── V4_RUN_ENGAGEMENT.ps1              # Optional Windows engagement runner
+├── VERIFY_PUBLIC_RELEASE.py           # strict / installed integrity verification
+├── PUBLIC_FILE_SHA256_MANIFEST.json   # Per-file SHA-256 manifest
+├── RELEASE.json                       # Release metadata & expected counts
+├── AGENTS.md                          # Operating contract: roles, evidence, gateway
+├── FRAMEWORK_RULES.md                 # Native instruction rules
+├── SECURITY_NOTES.md                  # Deployment boundary & known limits
+├── README_PUBLIC_RELEASE.md           # Full operating guide
+├── THIRD_PARTY_NOTICE.md              # Imported references & provenance
+├── opencode.jsonc                     # Native config: main role + contracts
+├── token-saver.json                   # Context-plugin settings
+├── LICENSE / .gitignore
+├── .opencode/                         # 17 agents + 25 skills + context plugin
 ├── pentest/
-│   └── agents/v4-index.json         # Canonical 17-agent registry
-└── legacy/skills-original/          # Read-only historical research references
+│   ├── agents/v4-index.json           # Canonical 17-agent registry
+│   ├── framework/                     # CLI / store / dispatcher / gateway / report-jobs
+│   ├── intelligence_source/playbooks/ # 140 reference playbooks
+│   ├── references/code-audit/         # Source-audit reference adapters
+│   ├── unified/                       # Tokenless loopback dashboard
+│   └── scope.json + restricted_endpoints.schema.json
+└── legacy/skills-original/            # Read-only historical references
 ```
 
 *The installed root additionally receives the `pentest/framework` CLI package, skills, the context plugin and the runtime database location.*
