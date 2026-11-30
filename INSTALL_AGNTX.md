@@ -12,7 +12,7 @@ This separate local customization adds Approve/Reject without a reviewer token
 to the Unified localhost dashboard. Explicit human confirmation, a reason,
 existing review eligibility and audit history are required. The form does not
 collect a personal reviewer name; audit history records a generic local-Dashboard
-actor. The other framework dashboard retains its authenticated workflow. Any local process that
+actor.  The framework's separate token-protected dashboard has been retired; the Unified dashboard is the only local review path.. Any local process that
 can reach the tokenless dashboard can submit review requests; use single-user
 localhost mode. Read `LOCAL_TOKENLESS_REVIEW.md`. This revision includes the AgntX charcoal/crimson identity, a burgundy gradient header, and the modern dashboard, fixed-size local SVG navigation icons, and evidence previews and refuses stale review submissions until the updated context is reloaded and reconfirmed.
 
