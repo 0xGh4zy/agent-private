@@ -6,7 +6,7 @@ does not install anything. Use it only when the owner asks to install this build
 Companion archive: `AGNTX_AGENT_RUNTIME.zip`  
 Package ID: `opencode-offsec-merged`  
 Expected release: `4.6.4-merged.6-runtime-patch4-lean+local-tokenless-review.7`  
-Expected archive SHA-256: `cd6943ba733085e0eb03af83bc3ff046f31c179c8640d4318eda7c78298fbf7e`
+Expected archive SHA-256: `fb5f22dbda72651704bd02a16388ffabaef2bac42e7264c962a2703f2c6d5f91`
 
 This separate local customization adds Approve/Reject without a reviewer token
 to the Unified localhost dashboard. Explicit human confirmation, a reason,

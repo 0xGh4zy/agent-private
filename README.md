@@ -237,7 +237,7 @@ AgntX-Hunter/
 **Expected archive SHA-256** (`AGNTX_AGENT_RUNTIME.zip`):
 
 ```text
-cd6943ba733085e0eb03af83bc3ff046f31c179c8640d4318eda7c78298fbf7e
+fb5f22dbda72651704bd02a16388ffabaef2bac42e7264c962a2703f2c6d5f91
 ```
 
 ### Path A — AI-assisted (recommended)
