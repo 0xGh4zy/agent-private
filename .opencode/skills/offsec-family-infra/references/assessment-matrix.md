@@ -7,6 +7,12 @@ These are **method selection cues**, not exploit payloads or proof. Only test au
 | WAF Signals | Observed 401/403/429/503 and response fingerprints | Measure behavior and stop on policy blocks; treat as environment state | Do not automatically bypass blocks |
 | Subdomain Takeover | DNS ownership and unclaimed service state | Provider-documented verifiable ownership mismatch without registering other parties’ resources | Dangling DNS is a lead until claimability is proven |
 | Cloud Storage Misconfig | Bucket/object ACL and signing | Test-owned public object unexpectedly readable with no secret leakage | Bucket hostname existence is not exposure |
+| Firebase RTDB | Root + child-path `.json?shallow=true` reads | Returned keys/records with redacted sensitive field shapes; two agreeing observations | `null` = readable-empty, not data; locked root does not mean children are locked |
+| Firestore | `documents/<collection>?pageSize=1` for collections recovered from code | Returned document with sensitive fields | `{}` means rules allowed read, not that data leaked |
+| Firebase/GCS Storage | Firebase API list + GCS JSON API list | Listing or metadata of sensitive objects without a download token | `?alt=media&token=` URLs are capability links by design |
+| Firebase Auth | Self sign-up / anonymous auth | Only reportable with data the token unlocks | Open sign-up alone is usually N/A |
+| Azure Blob container | `?restype=container&comp=list` | 200 EnumerationResults with sensitive blob names; HEAD of one blob | `ResourceNotFound` ≠ missing; public CDN assets are intended |
+| Azure SAS / account key | Parsed `ss/srt/sr/sp/se` fields + one read/list | Live token with powerful permissions or key leak, with source location | Expired, user-delegation or per-user shared-blob SAS are by design |
 | Host Header / HTTP Headers | Reverse proxy trust and generated URLs | Disposable host handling changes trusted security-sensitive server behavior | Host reflection is not automatically poisoning |
 | Exposed Redis / Mongo / Elasticsearch / Docker API | Known service bindings and approved architecture | Read-only authenticated metadata on authorized port shows unauthorized exposure | Banner disclosure may be informational only |
 | CI/CD / Container / K8s | Secrets and control-plane configuration | Offline configuration violation tied to actual reachable threat boundary | Old config example does not prove live exposure |

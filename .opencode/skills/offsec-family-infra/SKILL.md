@@ -20,6 +20,11 @@ Cloud/storage, service exposure, host headers, supply chain, CI/CD, container ri
 - Do NOT mark any finding confirmed without two differential observations, independent controls and reproduction steps; independent POC verification is a separate execution.
 - Use `python -m pentest.framework.cli submit ... --record-json` to record results. Agents must not write SQLite directly.
 
+## Cloud misconfiguration (Firebase / Azure)
+Start at `.opencode/skills/offsec-cloud-misconfig-hub/SKILL.md`. Micro-skills: `cloud-asset-extract`,
+`firebase-rtdb-open-read`, `firebase-firestore-rules`, `firebase-storage-rules`, `firebase-auth-misconfig`,
+`azure-blob-public-container`, `azure-sas-token-leak`, then `offsec-cloud-misconfig-review`.
+
 ## Family-specific tests
 Read `references/assessment-matrix.md` for subtype-by-subtype boundaries, required evidence, and false-positive checks before choosing tests.
 

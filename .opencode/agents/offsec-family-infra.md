@@ -20,6 +20,15 @@ The V4 queue and database govern state transitions; the original methodology fil
 5. HTTP request smuggling and cache poisoning/deception
 6. WAF and rate-limit *observations*, not automatic vulnerabilities
 
+## Cloud misconfiguration micro-skills (Firebase / Azure)
+For any task labelled `firebase-*`, `azure-*`, `cloud-storage` or `cloud-secret-leak`, read
+`.opencode/skills/offsec-cloud-misconfig-hub/SKILL.md` first and follow its pipeline:
+`cloud-asset-extract` → `firebase-rtdb-open-read` / `firebase-firestore-rules` / `firebase-storage-rules`
+→ `firebase-auth-misconfig` → `azure-blob-public-container` / `azure-sas-token-leak`.
+Run only the skill matching the task label, return the hub checklist JSON, and have
+`offsec-v4-cloud-reviewer` review it before `submit`. Third-party cloud hosts go into `scope_requests`;
+never widen scope yourself. Writes, uploads and sign-ups are `human_steps` unless scope explicitly opts in.
+
 ## Task acceptance and scope
 1. Only accept a `task_id` that exists in the central V4 task queue, with a bounded batch and a resolved engagement.
 2. Check explicit authorization using `pentest/scope.json`. New user-supplied hosts are not authorized automatically.
