@@ -3,7 +3,7 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=AgntX%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
 
 <a href="https://github.com/Monesgoda/AgntX-Hunter">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;18+agents+%E2%80%A2+34+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;20+agents+%E2%80%A2+48+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
 [![Release](https://img.shields.io/badge/AgntX_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
@@ -16,8 +16,8 @@
 [![Last Commit](https://img.shields.io/github/last-commit/Monesgoda/AgntX-Hunter?style=for-the-badge&color=8B0000)](https://github.com/Monesgoda/AgntX-Hunter/commits/main)
 [![Contributors](https://img.shields.io/github/contributors/Monesgoda/AgntX-Hunter?style=for-the-badge&color=blueviolet)](#-the-team)
 
-![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-18-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
-![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-34-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
+![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-20-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
+![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-48-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
 ![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-140-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
 ![Families](https://custom-icon-badges.demolab.com/badge/Vulnerability_Families-9-DC143C?style=for-the-badge&logo=layers&logoSource=feather&logoColor=white)
 
@@ -35,7 +35,7 @@
 
 ## 🎯 What is AgntX-Hunter?
 
-**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **18 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **34 native skills** and a read-only library of **140 technique playbooks**.
+**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **20 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **48 native skills** and a read-only library of **140 technique playbooks**.
 
 This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a human review is always the final gate**.
 
@@ -52,7 +52,7 @@ This is not a "prompt and pray" scanner. Every state change flows through one au
 
 - 🧭 **Coordinated hunting** — the operator investigates live while Recon runs in the background; candidates are deduped through a shared `hunter-lead` ledger.
 - ⚔️ **Nine family specialists** — injection, client-side, access-auth, request-forgery, file-path, business-logic, infra, API and LLM-security — the *only* roles allowed to create confirmed findings.
-- 🧪 **Cross-domain units** — CTF solver, enterprise (network / AD / cloud / container) and malware-analysis agents.
+- 🧪 **Cross-domain units** — CTF solver, enterprise (network / AD / cloud / container), malware-analysis and Android app-analysis agents.
 - 🔬 **Two-tier independent validation** — owner-controlled disposable canaries (`poc_verified`) or exact fenced replay with a control baseline (`replay_stable`). Neither auto-approves anything.
 - 🛡️ **Fail-closed scope enforcement** — host, port, scheme, DNS, TLS and *exact-endpoint* rules intersect; prompts can never widen them.
 - 🗄️ **Single write path** — all state changes go through `python -m pentest.framework.cli` with scope, lease-fencing and audit checks. No direct SQLite writes by agents.
@@ -143,7 +143,7 @@ flowchart TB
 
 ## 🤖 The Agent Roster
 
-All **18 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json):
+All **20 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json):
 
 | Layer | Agent | Mission |
 |---|---|---|
@@ -163,8 +163,10 @@ All **18 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents
 | 🚩 Cross-domain | `offsec-v4-ctf-solver` | CTF challenge analysis |
 | 🏢 Cross-domain | `offsec-v4-enterprise` | Enterprise network / AD / cloud / container review |
 | 🦠 Cross-domain | `offsec-v4-malware-analyst` | Malware analysis |
+| 📱 Discovery | `offsec-v4-android-analyst` | Non-rooted Android app analysis over USB/wireless adb; app-local findings + scope-checked backend leads |
 | 📝 Reporting | `offsec-v4-reporting-agent` | Drafts submission write-ups from stored facts — **after** approval only |
 | ☁️ Review | `offsec-v4-cloud-reviewer` | Read-only completeness/evidence review of cloud-misconfig skill output; not routable, sends no traffic |
+| 📱 Review | `offsec-v4-android-review` | Read-only completeness, evidence and device-safety review of Android skill output; not routable, touches no device |
 
 ### ☁️ Cloud misconfiguration (Firebase / Azure)
 
@@ -180,6 +182,26 @@ The `infra` family carries a set of single-purpose cloud micro-skills. Tasks lab
 8. `offsec-cloud-misconfig-review` — completeness + evidence review by `offsec-v4-cloud-reviewer`, with a nudge prompt on failure
 
 Every skill returns a checklist ledger with gateway observation IDs. Third-party cloud hosts go into `scope_requests` for a human to enrol; writes, uploads and sign-ups are human-gated unless the engagement scope explicitly opts in.
+
+### 📱 Android app hunting (non-rooted)
+
+`offsec-v4-android-analyst` tests an authorized package on the operator's own **non-rooted** device over USB or wireless adb. It starts at `.opencode/skills/offsec-android-hub/SKILL.md`, which fixes this pipeline order:
+
+1. `android-device-connect` — connect (USB → wireless fallback), profile the device, check host tools
+2. `android-apk-acquire` — pull the real APK set (base + splits), record version/signer
+3. `android-apk-decompile` — apktool + jadx, detect the app framework
+4. `android-manifest-audit` — exported components, deep links, backup, debuggable, network security config
+5. `android-secrets-hunt` — hardcoded keys/tokens/cloud assets (feeds `cloud-asset-extract`)
+6. `android-hybrid-bundle` — decode JS/Dart/.NET/IL2CPP code for non-native apps
+7. `android-exported-components` — exercise activities/services/receivers/providers via adb
+8. `android-deeplink-webview` — deep links, App Links, WebView/JS-bridge and token leaks
+9. `android-ota-update-integrity` — Expo/CodePush/custom code download and dynamic code loading
+10. `android-traffic-intercept` — proxy + CA + repackaging to observe backend traffic
+11. `android-local-storage` — prefs, databases, external storage, logcat leakage
+12. `android-api-mapping` — backend endpoint inventory → leads for api / access-auth / infra
+13. `offsec-android-review` — completion, evidence and device-cleanup gate by `offsec-v4-android-review`
+
+App-local issues are reported for human review with device repro steps; backend hosts are returned as `scope_requests` and only tested by the owning family through the gateway. Device-safety rules: touch only the target package, restore the proxy setting, no root/fastboot/sideload, never read personal data. Every adb command falls under the `shell: ask` permission rule.
 
 ---
 
@@ -233,9 +255,9 @@ AgntX-Hunter/
 ├── opencode.jsonc                     # Native config: main role + contracts
 ├── token-saver.json                   # Context-plugin settings
 ├── LICENSE / .gitignore
-├── .opencode/                         # 18 agents + 34 skills + context plugin
+├── .opencode/                         # 20 agents + 48 skills + context plugin
 ├── pentest/
-│   ├── agents/v4-index.json           # Canonical 18-agent registry
+│   ├── agents/v4-index.json           # Canonical 20-agent registry
 │   ├── framework/                     # CLI / store / dispatcher / gateway / report-jobs
 │   ├── intelligence_source/playbooks/ # 140 reference playbooks
 │   ├── references/code-audit/         # Source-audit reference adapters
