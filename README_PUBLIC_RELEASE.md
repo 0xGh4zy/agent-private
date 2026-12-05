@@ -28,8 +28,8 @@ no model/provider call. The native reporting agent can separately propose prose
 improvements when explicitly invoked. Generating a report does not add evidence
 or change the independent verification result.
 
-This is the operating guide for the lean installable V4 runtime: 17 active
-agents, 25 native skills, 140 technique playbooks, the central CLI, local review
+This is the operating guide for the lean installable V4 runtime: 18 active
+agents, 34 native skills, 140 technique playbooks, the central CLI, local review
 dashboard, read-only technique library and source-audit reference adapters.
 The central CLI and current role contracts govern execution. Optional
 historical case studies and destination-user data are not bundled.

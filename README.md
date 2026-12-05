@@ -3,7 +3,7 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=AgntX%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
 
 <a href="https://github.com/Monesgoda/AgntX-Hunter">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;17+agents+%E2%80%A2+25+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;18+agents+%E2%80%A2+34+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
 [![Release](https://img.shields.io/badge/AgntX_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
@@ -16,8 +16,8 @@
 [![Last Commit](https://img.shields.io/github/last-commit/Monesgoda/AgntX-Hunter?style=for-the-badge&color=8B0000)](https://github.com/Monesgoda/AgntX-Hunter/commits/main)
 [![Contributors](https://img.shields.io/github/contributors/Monesgoda/AgntX-Hunter?style=for-the-badge&color=blueviolet)](#-the-team)
 
-![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-17-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
-![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-25-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
+![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-18-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
+![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-34-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
 ![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-140-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
 ![Families](https://custom-icon-badges.demolab.com/badge/Vulnerability_Families-9-DC143C?style=for-the-badge&logo=layers&logoSource=feather&logoColor=white)
 
@@ -28,11 +28,14 @@
 > [!IMPORTANT]
 > **AgntX-Hunter is an authorized-testing framework.** It ships with a *pending-authorization* demo scope, no credentials, no targets and no populated databases. Nothing runs against any system until an engagement with explicit written authorization is enrolled in `pentest/scope.json`. See the [Safety Model](#-authorization--safety-model) and [Legal Disclaimer](#-legal-disclaimer).
 
+> [!NOTE]
+> This is a **private fork maintained by 0xGh4zy**, based on [AgntX-Hunter](https://github.com/Monesgoda/AgntX-Hunter) by Monesgoda and the AgntX team. All original credit and the MIT license are retained.
+
 ---
 
 ## 🎯 What is AgntX-Hunter?
 
-**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **17 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **25 native skills** and a read-only library of **140 technique playbooks**.
+**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **18 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **34 native skills** and a read-only library of **140 technique playbooks**.
 
 This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a human review is always the final gate**.
 
@@ -140,7 +143,7 @@ flowchart TB
 
 ## 🤖 The Agent Roster
 
-All **17 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json):
+All **18 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents/v4-index.json):
 
 | Layer | Agent | Mission |
 |---|---|---|
@@ -152,7 +155,7 @@ All **17 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents
 | 🔀 Specialist | `offsec-family-request-forgery` | CSRF, SSRF, DNS rebinding, distinct-root-cause XXE impacts |
 | 📂 Specialist | `offsec-family-file-path` | Uploads, path traversal, LFI/RFI, Zip Slip |
 | 🧮 Specialist | `offsec-family-business-logic` | Race conditions, workflow confusion, logic authorization, price/parameter abuse |
-| 🏗️ Specialist | `offsec-family-infra` | Cloud/storage exposure, host headers, CI/CD & supply chain, smuggling, cache, CORS/headers |
+| 🏗️ Specialist | `offsec-family-infra` | Cloud/storage exposure (incl. Firebase / Azure micro-skills), host headers, CI/CD & supply chain, smuggling, cache, CORS/headers |
 | 🔌 Specialist | `offsec-family-api` | GraphQL, resource limits, unsafe upstream APIs, old versions, OpenAPI/REST inventory |
 | 🧠 Specialist | `offsec-family-llm-security` | Prompt injection, sensitive-data disclosure, excessive tool agency, unsafe output handling |
 | 🔬 Verification | `offsec-v4-poc-agent` | Independent owner-canary & exact-replay validation |
@@ -161,6 +164,22 @@ All **17 agents**, straight from [`pentest/agents/v4-index.json`](pentest/agents
 | 🏢 Cross-domain | `offsec-v4-enterprise` | Enterprise network / AD / cloud / container review |
 | 🦠 Cross-domain | `offsec-v4-malware-analyst` | Malware analysis |
 | 📝 Reporting | `offsec-v4-reporting-agent` | Drafts submission write-ups from stored facts — **after** approval only |
+| ☁️ Review | `offsec-v4-cloud-reviewer` | Read-only completeness/evidence review of cloud-misconfig skill output; not routable, sends no traffic |
+
+### ☁️ Cloud misconfiguration (Firebase / Azure)
+
+The `infra` family carries a set of single-purpose cloud micro-skills. Tasks labelled `firebase-*`, `azure-*`, `cloud-storage` or `cloud-secret-leak` start at `.opencode/skills/offsec-cloud-misconfig-hub/SKILL.md`, which fixes this pipeline order:
+
+1. `cloud-asset-extract` — pull cloud identifiers/secrets out of JS, APK, HTML and archived URLs
+2. `firebase-rtdb-open-read` — Realtime Database read exposure
+3. `firebase-firestore-rules` — Firestore collection read exposure
+4. `firebase-storage-rules` — Firebase/GCS bucket list/read exposure
+5. `firebase-auth-misconfig` — self sign-up / anonymous auth that unlocks `auth != null` rules (re-run 2–4 with a token)
+6. `azure-blob-public-container` — anonymous container listing / blob read
+7. `azure-sas-token-leak` — parse and minimally validate leaked SAS tokens / account keys
+8. `offsec-cloud-misconfig-review` — completeness + evidence review by `offsec-v4-cloud-reviewer`, with a nudge prompt on failure
+
+Every skill returns a checklist ledger with gateway observation IDs. Third-party cloud hosts go into `scope_requests` for a human to enrol; writes, uploads and sign-ups are human-gated unless the engagement scope explicitly opts in.
 
 ---
 
@@ -214,9 +233,9 @@ AgntX-Hunter/
 ├── opencode.jsonc                     # Native config: main role + contracts
 ├── token-saver.json                   # Context-plugin settings
 ├── LICENSE / .gitignore
-├── .opencode/                         # 17 agents + 25 skills + context plugin
+├── .opencode/                         # 18 agents + 34 skills + context plugin
 ├── pentest/
-│   ├── agents/v4-index.json           # Canonical 17-agent registry
+│   ├── agents/v4-index.json           # Canonical 18-agent registry
 │   ├── framework/                     # CLI / store / dispatcher / gateway / report-jobs
 │   ├── intelligence_source/playbooks/ # 140 reference playbooks
 │   ├── references/code-audit/         # Source-audit reference adapters
