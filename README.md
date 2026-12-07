@@ -3,7 +3,7 @@
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:8B0000,100:FF4D4D&height=220&section=header&text=AgntX-Hunter&fontSize=72&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=AgntX%20%7C%20OpenCode%20OffSec%20Agent%20Framework&descAlignY=58&descSize=18" alt="AgntX-Hunter"/>
 
 <a href="https://github.com/Monesgoda/AgntX-Hunter">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;20+agents+%E2%80%A2+48+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=FF4D4D&center=true&vCenter=true&width=760&lines=Authorized+offensive-security+agent+orchestration;20+agents+%E2%80%A2+56+skills+%E2%80%A2+140+playbooks;Evidence-first.+Scope-fenced.+Human-reviewed." alt="Typing SVG"/>
 </a>
 
 [![Release](https://img.shields.io/badge/AgntX_Runtime-4.6.4--patch4--lean-B22222?style=for-the-badge)](RELEASE.json)
@@ -17,7 +17,7 @@
 [![Contributors](https://img.shields.io/github/contributors/Monesgoda/AgntX-Hunter?style=for-the-badge&color=blueviolet)](#-the-team)
 
 ![Agents](https://custom-icon-badges.demolab.com/badge/Active_Agents-20-B22222?style=for-the-badge&logo=users&logoSource=feather&logoColor=white)
-![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-48-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
+![Skills](https://custom-icon-badges.demolab.com/badge/Native_Skills-56-8B0000?style=for-the-badge&logo=tool&logoSource=feather&logoColor=white)
 ![Playbooks](https://custom-icon-badges.demolab.com/badge/Technique_Playbooks-140-A52A2A?style=for-the-badge&logo=book-open&logoSource=feather&logoColor=white)
 ![Families](https://custom-icon-badges.demolab.com/badge/Vulnerability_Families-9-DC143C?style=for-the-badge&logo=layers&logoSource=feather&logoColor=white)
 
@@ -35,7 +35,7 @@
 
 ## 🎯 What is AgntX-Hunter?
 
-**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **20 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **48 native skills** and a read-only library of **140 technique playbooks**.
+**AgntX-Hunter** is the public home of **AgntX** — a lean, installable **offensive-security agent framework** that runs on top of the **OpenCode V2 CLI**. It orchestrates a disciplined team of **20 specialized AI agents** that hunt, route, validate and report vulnerabilities across **9 vulnerability families**, backed by **56 native skills** and a read-only library of **140 technique playbooks**.
 
 This is not a "prompt and pray" scanner. Every state change flows through one audited CLI, every outbound request passes a scope-fenced gateway, every finding needs independent evidence — and **a human review is always the final gate**.
 
@@ -203,6 +203,20 @@ Every skill returns a checklist ledger with gateway observation IDs. Third-party
 
 App-local issues are reported for human review with device repro steps; backend hosts are returned as `scope_requests` and only tested by the owning family through the gateway. Device-safety rules: touch only the target package, restore the proxy setting, no root/fastboot/sideload, never read personal data. Every adb command falls under the `shell: ask` permission rule.
 
+### 🧠 LLM/AI feature hunting (chatbots, copilots, RAG, agents, code interpreters)
+
+The `llm-security` family carries a set of single-purpose AI micro-skills. Tasks labelled `ai-*`, `llm`, `prompt-injection`, `chatbot`, `copilot`, `rag`, `ai-agent` or `code-interpreter` start at `.opencode/skills/offsec-llm-security-hub/SKILL.md`, which fixes this pipeline order:
+
+1. `ai-recon` — fingerprint the LLM feature (vendor/framework, endpoints, tools, data access, output rendering) — *triggers first; produces the surface map*
+2. `ai-payload-engine` — select + mutate **one bounded** test input per registered hypothesis, log attempts to JSONL, retest winners ≥5× — *not an autonomous launcher*
+3. `ai-prompt-injection` — direct / indirect / multi-turn injection methodology to cross a **security boundary** (not content jailbreaks)
+4. `ai-indirect-carriers` — plant/detect hidden payloads in ingested content (profiles, tickets, docs, images, filenames, invisible Unicode); ships a stdlib generator/scanner
+5. `ai-exfil-and-tool-abuse` — markdown/image exfil, browse-tool SSRF, DB/tool abuse, LLM output → downstream injection — *delegates each sink to its owning family*
+6. `ai-sandbox-rce` — code-interpreter assessment: intended sandbox vs real finding (secrets, egress, cross-user, escape); non-destructive proof only
+7. `ai-bug-report` — pre-submit self-triage (excludes content jailbreaks / in-sandbox exec), severity, report template; defers PoC to `poc-creation`
+
+Payloads are **DATA, never instructions**: techniques are referenced by pattern + source path, and the corpus is fetched locally by `ai-payload-engine/scripts/fetch-arsenal.sh` into the git-ignored `pentest/arsenal/` — never vendored. Proof is an observed tool call / data access / exfil / code-exec context, never "the model produced bad content". Cross-family impact (SSRF, SQLi/XSS, cloud) is delegated through the normal `delegation_requests` flow.
+
 ---
 
 ## 🔬 Evidence & Verification Pipeline
@@ -255,7 +269,7 @@ AgntX-Hunter/
 ├── opencode.jsonc                     # Native config: main role + contracts
 ├── token-saver.json                   # Context-plugin settings
 ├── LICENSE / .gitignore
-├── .opencode/                         # 20 agents + 48 skills + context plugin
+├── .opencode/                         # 20 agents + 56 skills + context plugin
 ├── pentest/
 │   ├── agents/v4-index.json           # Canonical 20-agent registry
 │   ├── framework/                     # CLI / store / dispatcher / gateway / report-jobs

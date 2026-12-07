@@ -3,3 +3,7 @@ __pycache__/
 
 # Android engagement workspace (tool output, never committed)
 pentest/mobile/
+
+# LLM payload corpus (elder-plinius repos; AGPL/unlicensed, fetched locally, never vendored)
+# Populated by .opencode/skills/ai-payload-engine/scripts/fetch-arsenal.sh
+pentest/arsenal/
